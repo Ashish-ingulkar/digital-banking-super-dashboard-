@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Banking Super Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <div class="brand">
+          <span class="brand-mark">DB</span>
+          <div>
+            <strong>Digital Bank</strong>
+            <small>Super Dashboard</small>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <a class="active" href="#overview">Overview</a>
+          <a href="#payments">Payments</a>
+          <a href="#cards">Cards</a>
+          <a href="#loans">Loans</a>
+          <a href="#investments">Investments</a>
+        </nav>
+
+        <div class="security-card">
+          <span>Security status</span>
+          <strong>Protected</strong>
+          <p>Biometric login and transfer PIN are active.</p>
+        </div>
+      </aside>
+
+      <main class="dashboard">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Good morning, Aisha</p>
+            <h1>Banking overview</h1>
+          </div>
+          <button class="icon-button" id="lockButton" aria-label="Lock account">
+            <span aria-hidden="true">🔒</span>
+          </button>
+        </header>
+
+        <section id="overview" class="summary-grid" aria-label="Account summary">
+          <article class="balance-panel">
+            <p>Total balance</p>
+            <h2>₹8,42,500</h2>
+            <span class="trend positive">+8.4% this month</span>
+          </article>
+          <article>
+            <p>Monthly spending</p>
+            <h3>₹62,430</h3>
+            <div class="meter"><span style="width: 58%"></span></div>
+          </article>
+          <article>
+            <p>Credit score</p>
+            <h3>782</h3>
+            <span class="trend positive">Excellent</span>
+          </article>
+          <article>
+            <p>Upcoming EMI</p>
+            <h3>₹18,250</h3>
+            <span class="muted">Due on 5 Jun</span>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article id="payments" class="panel transfer-panel">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Payments</p>
+                <h2>Quick transfer</h2>
+              </div>
+              <span class="secure-pill">PIN required</span>
+            </div>
+
+            <form id="transferForm" class="transfer-form">
+              <label>
+                Pay to
+                <select id="payee">
+                  <option>Riya Sharma</option>
+                  <option>Electricity Board</option>
+                  <option>Home Rent</option>
+                  <option>New beneficiary</option>
+                </select>
+              </label>
+              <label>
+                Amount
+                <input id="amount" type="number" min="1" placeholder="Enter amount" required />
+              </label>
+              <label>
+                Transfer type
+                <select id="transferType">
+                  <option>Instant UPI</option>
+                  <option>NEFT</option>
+                  <option>Card payment</option>
+                </select>
+              </label>
+              <button type="submit">Review payment</button>
+            </form>
+
+            <div class="payment-result" id="paymentResult" aria-live="polite">
+              Your payment summary will appear here before confirmation.
+            </div>
+          </article>
+
+          <article class="panel">
+            <div class="section-title">
+              <div>
+                <p class="eyebrow">Recent activity</p>
+                <h2>Transactions</h2>
+              </div>
+              <button class="text-button">Export</button>
+            </div>
+            <ul class="transaction-list">
+              <li>
+                <span class="txn-icon shopping">S</span>
+                <div><strong>SuperMart</strong><small>Groceries</small></div>
+                <b>-₹2,430</b>
+              </li>
+              <li>
+                <span class="txn-icon income">I</span>
+                <div><strong>Salary credit</strong><small>Payroll</small></div>
+                <b>+₹1,20,000</b>
+              </li>
+              <li>
+                <span class="txn-icon bill">B</span>
+                <div><strong>Mobile bill</strong><small>Autopay</small></div>
+                <b>-₹799</b>
+              </li>
+              <li>
+                <span class="txn-icon invest">M</span>
+                <div><strong>Mutual fund SIP</strong><small>Investment</small></div>
+                <b>-₹8,000</b>
+              </li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="product-grid">
+          <article id="cards" class="panel card-panel">
+            <div class="bank-card">
+              <span>Platinum Card</span>
+              <strong>•••• 4821</strong>
+              <small>Limit left ₹1,85,000</small>
+            </div>
+            <div class="card-actions">
+              <button>Freeze</button>
+              <button>Set limit</button>
+              <button>Pay bill</button>
+            </div>
+          </article>
+
+          <article id="loans" class="panel">
+            <p class="eyebrow">Loans</p>
+            <h2>Home loan</h2>
+            <div class="loan-row"><span>Outstanding</span><strong>₹18,40,000</strong></div>
+            <div class="loan-row"><span>Interest rate</span><strong>8.35%</strong></div>
+            <div class="loan-row"><span>Tenure left</span><strong>9 years</strong></div>
+            <div class="meter"><span style="width: 64%"></span></div>
+          </article>
+
+          <article id="investments" class="panel">
+            <p class="eyebrow">Investments</p>
+            <h2>Portfolio</h2>
+            <div class="portfolio-value">₹3,26,800</div>
+            <div class="asset-bars">
+              <span class="equity" style="height: 82%"></span>
+              <span class="funds" style="height: 58%"></span>
+              <span class="gold" style="height: 42%"></span>
+              <span class="debt" style="height: 35%"></span>
+            </div>
+            <p class="muted">Equity, funds, gold, and debt at a glance.</p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
